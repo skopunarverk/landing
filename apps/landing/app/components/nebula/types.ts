@@ -26,8 +26,12 @@ export type NebulaScene = Readonly<{
   shape: ShapeSource;
   position?: Readonly<{ x: number; y: number }>;
   scale?: number;
+  mobilePosition?: Readonly<{ x: number; y: number }>;
+  mobileScale?: number;
   opacity?: number;
   flowSpeed?: number;
+  layer?: "background" | "foreground";
+  mobileLayer?: "background" | "foreground";
 }>;
 
 export type SceneProgress = Readonly<{

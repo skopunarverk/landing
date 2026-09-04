@@ -49,14 +49,15 @@ function placeScene(
   height: number,
 ) {
   if (scene.shape === "dispersed") return points.slice();
-  const position = width < 768 && scene.position
-    ? { ...scene.position, x: 0.5 }
+  const mobile = width < 768;
+  const position = mobile
+    ? (scene.mobilePosition ?? (scene.position ? { ...scene.position, x: 0.5 } : undefined))
     : scene.position;
   return placePointCloud(points, {
     width,
     height,
     position,
-    scale: scene.scale,
+    scale: mobile ? (scene.mobileScale ?? scene.scale) : scene.scale,
   });
 }
 
@@ -139,6 +140,12 @@ function initialiseNebulaField({ canvas, scenes, seed, quality }: InitialiseOpti
       : resolved;
     const fromScene = measuredScenes[progress.from];
     const toScene = measuredScenes[progress.to];
+    const layerFor = (scene: NebulaScene | undefined) => (
+      window.innerWidth < 768 ? (scene?.mobileLayer ?? scene?.layer) : scene?.layer
+    );
+    const foreground = layerFor(fromScene) === "foreground"
+      || (layerFor(toScene) === "foreground" && progress.progress >= 0.55);
+    canvas.dataset.nebulaLayer = foreground ? "foreground" : "background";
     engine.render({
       time,
       progress,
@@ -198,6 +205,7 @@ export function NebulaField({
       ref={canvasRef}
       className={cn(styles.canvas, className)}
       data-nebula-field="true"
+      data-nebula-layer="background"
       aria-hidden="true"
     />
   );

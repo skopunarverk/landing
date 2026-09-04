@@ -11,6 +11,10 @@
   contain: strict;
 }
 
+.canvas[data-nebula-layer="foreground"] {
+  z-index: 11;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .canvas {
     opacity: 0.68;
