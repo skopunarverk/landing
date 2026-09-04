@@ -58,6 +58,38 @@ export function createDispersedPoints(count: number, seed: number): NormalizedPo
   });
 }
 
+export function placePointCloud(
+  points: readonly NormalizedPoint[],
+  options: Readonly<{
+    width: number;
+    height: number;
+    position?: Readonly<{ x: number; y: number }>;
+    scale?: number;
+  }>,
+): NormalizedPoint[] {
+  const width = Math.max(1, options.width);
+  const height = Math.max(1, options.height);
+  const position = options.position ?? { x: 0.5, y: 0.5 };
+  const centreX = position.x * 2 - 1;
+  const centreY = 1 - position.y * 2;
+  const aspectCorrection = height / width;
+  const maxX = points.reduce((maximum, point) => Math.max(maximum, Math.abs(point.x * aspectCorrection)), 0);
+  const maxY = points.reduce((maximum, point) => Math.max(maximum, Math.abs(point.y)), 0);
+  const availableX = Math.max(0.02, Math.min(0.92 - centreX, centreX + 0.92));
+  const availableY = Math.max(0.02, Math.min(0.92 - centreY, centreY + 0.92));
+  const requestedScale = options.scale ?? 0.86;
+  const fittedScale = Math.min(
+    requestedScale,
+    maxX > 0 ? availableX / maxX : requestedScale,
+    maxY > 0 ? availableY / maxY : requestedScale,
+  );
+
+  return points.map((point) => ({
+    x: centreX + point.x * aspectCorrection * fittedScale,
+    y: centreY + point.y * fittedScale,
+  }));
+}
+
 function createMaskCanvas() {
   if (typeof document === "undefined") {
     throw new Error("Text and SVG masks can only be sampled in a browser.");
@@ -91,7 +123,7 @@ function collectAlphaPoints(
         && alphaAt(x, y + stride) >= ALPHA_THRESHOLD
       ) continue;
       points.push({
-        x: (x - MASK_WIDTH / 2) / (MASK_WIDTH / 2),
+        x: (x - MASK_WIDTH / 2) / (MASK_HEIGHT / 2),
         y: (MASK_HEIGHT / 2 - y) / (MASK_HEIGHT / 2),
       });
     }

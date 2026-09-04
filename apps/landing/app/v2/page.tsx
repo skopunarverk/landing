@@ -10,7 +10,7 @@ import { PrincipleList } from "../components/ui/PrincipleList";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { StatusBadge } from "../components/ui/StatusBadge";
 import { siteConfig } from "../lib/site";
-import { MotionField } from "./MotionField";
+import { V2Nebula } from "./V2Nebula";
 import { VoxelWorld } from "./VoxelWorld";
 import styles from "./v2.module.css";
 
@@ -82,7 +82,7 @@ const principles = [
 export default function V2Page() {
   return (
     <div data-visual="voxel" className={`${styles.page} min-h-screen overflow-hidden bg-canvas text-fg selection:bg-accent-cyan/25 selection:text-white`}>
-      <MotionField />
+      <V2Nebula />
       <RevealManager />
       <div className={styles.auroraA} aria-hidden="true" />
       <div className={styles.auroraB} aria-hidden="true" />
@@ -91,7 +91,7 @@ export default function V2Page() {
       <SiteHeader visual="voxel" activeVersion="v2" brandHref="/v2" mainHref="#v2-main" navItems={navItems} />
 
       <main id="v2-main" className="relative z-10">
-        <PageContainer as="section" width="wide" className="relative grid min-h-[calc(100svh-76px)] items-center gap-8 pb-16 pt-14 lg:grid-cols-[0.94fr_1.06fr] lg:py-12">
+        <PageContainer as="section" width="wide" className="relative grid min-h-[calc(100svh-76px)] items-center gap-8 pb-16 pt-14 lg:grid-cols-[0.94fr_1.06fr] lg:py-12" data-nebula-anchor="hero">
           <div className="relative z-20 max-w-3xl" data-v2-reveal>
             <Eyebrow tone="accent" dot>Persistent world · Three evolving systems</Eyebrow>
             <h1 className="mt-7 text-[clamp(3.4rem,7vw,7.6rem)] font-[760] leading-[0.94] tracking-[-0.066em] text-white">
@@ -286,7 +286,7 @@ export default function V2Page() {
           <div className="mt-14" data-v2-reveal><PrincipleList principles={principles} appearance="voxel" /></div>
         </PageContainer>
 
-        <PageContainer as="section" className="pb-28 pt-16 sm:pb-36" data-v2-reveal>
+        <PageContainer as="section" id="v2-cta" className="scroll-mt-24 pb-28 pt-16 sm:pb-36" data-v2-reveal>
           <div className={styles.ctaPanel}>
             <div className={styles.ctaStars} aria-hidden="true" />
             <div className="relative z-10 max-w-4xl">

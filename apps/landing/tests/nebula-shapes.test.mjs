@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chooseParticleBudget } from "../app/components/nebula/particleEngine.ts";
-import { resamplePointCloud } from "../app/components/nebula/shapeSamplers.ts";
+import { placePointCloud, resamplePointCloud } from "../app/components/nebula/shapeSamplers.ts";
 import { createLightningPoints } from "../app/v2/nebulaScenes.ts";
 
 test("point resampling returns the requested deterministic population", () => {
@@ -27,4 +27,18 @@ test("particle budgets scale by viewport and explicit quality", () => {
   assert.equal(chooseParticleBudget(1920, 1080, "auto"), 14_000);
   assert.equal(chooseParticleBudget(1920, 1080, "low"), 4_000);
   assert.equal(chooseParticleBudget(390, 844, "high"), 14_000);
+});
+
+test("shape placement preserves pixel aspect and fits narrow viewports", () => {
+  const source = [{ x: -2, y: -0.5 }, { x: 2, y: 0.5 }];
+  const placed = placePointCloud(source, {
+    width: 390,
+    height: 844,
+    position: { x: 0.5, y: 0.5 },
+    scale: 1,
+  });
+  const pixelWidth = (placed[1].x - placed[0].x) * 390;
+  const pixelHeight = (placed[1].y - placed[0].y) * 844;
+  assert.ok(Math.abs(pixelWidth / pixelHeight - 4) < 0.0001);
+  assert.ok(placed.every(({ x, y }) => Math.abs(x) <= 0.92 && Math.abs(y) <= 0.92));
 });

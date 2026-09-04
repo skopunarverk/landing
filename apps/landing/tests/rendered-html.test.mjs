@@ -46,6 +46,9 @@ test("server-renders the independent voxel narrative version", async () => {
   assert.doesNotMatch(html, /href="\/worldbook\/"[^>]*target="_blank"/i);
   assert.match(html, /property="og:image" content="http:\/\/localhost:3000\/og-skopunarverk\.png"/i);
   assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
+  assert.match(html, /data-nebula-field="true"/i);
+  assert.match(html, /id="v2-cta"/i);
+  assert.match(html, /aria-hidden="true"[^>]*data-nebula-field="true"|data-nebula-field="true"[^>]*aria-hidden="true"/i);
 });
 
 test("keeps the design system, shared components, and motion contracts explicit", async () => {
@@ -62,7 +65,7 @@ test("keeps the design system, shared components, and motion contracts explicit"
     v2Page,
     v2Css,
     voxelWorld,
-    motionField,
+    nebulaField,
     scheduler,
     revealManager,
     packageJson,
@@ -79,7 +82,7 @@ test("keeps the design system, shared components, and motion contracts explicit"
     readFile(new URL("../app/v2/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/v2/v2.module.css", import.meta.url), "utf8"),
     readFile(new URL("../app/v2/VoxelWorld.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/MotionField.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/nebula/NebulaField.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/motion/animationScheduler.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/components/motion/RevealManager.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
@@ -109,7 +112,7 @@ test("keeps the design system, shared components, and motion contracts explicit"
   assert.match(v2Css, /:focus-visible/);
   assert.match(v2Css, /prefers-reduced-motion: reduce/);
   assert.match(voxelWorld, /createAnimationScheduler/);
-  assert.match(motionField, /createAnimationScheduler/);
+  assert.match(nebulaField, /createAnimationScheduler/);
   assert.match(scheduler, /IntersectionObserver/);
   assert.match(scheduler, /visibilitychange/);
   assert.match(scheduler, /prefers-reduced-motion/);
