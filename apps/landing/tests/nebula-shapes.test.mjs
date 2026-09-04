@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { chooseParticleBudget } from "../app/components/nebula/particleEngine.ts";
 import { resamplePointCloud } from "../app/components/nebula/shapeSamplers.ts";
 import { createLightningPoints } from "../app/v2/nebulaScenes.ts";
 
@@ -18,4 +19,12 @@ test("lightning points fill both upper and lower halves of a bounded bolt", () =
   assert.ok(points.some(({ y }) => y < -0.35));
   assert.ok(points.some(({ y }) => y > 0.35));
   assert.ok(points.every(({ x, y }) => Math.abs(x) <= 1 && Math.abs(y) <= 1));
+});
+
+test("particle budgets scale by viewport and explicit quality", () => {
+  assert.equal(chooseParticleBudget(390, 844, "auto"), 4_000);
+  assert.equal(chooseParticleBudget(1024, 768, "auto"), 7_000);
+  assert.equal(chooseParticleBudget(1920, 1080, "auto"), 14_000);
+  assert.equal(chooseParticleBudget(1920, 1080, "low"), 4_000);
+  assert.equal(chooseParticleBudget(390, 844, "high"), 14_000);
 });
