@@ -19,10 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase,
     title,
     description,
-    keywords: [siteConfig.name, "TheWorldBook", "Sevara", "MMO", "世界观", "魔法语言", "体素世界"],
+    keywords: [siteConfig.name, "青岚", "世界书", "TheWorldBook", "赛瓦拉", "Sevara", "体素世界", "魔法语言"],
     openGraph: {
       title,
-      description: "世界设定、魔法语言与权威运行时，共同构成一个可生长的世界。",
+      description: "下载 Windows 启动器进入青岚在线世界，阅读《世界书》与赛瓦拉魔法语言。",
       type: "website",
       locale: "zh_CN",
       url: metadataBase,
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title,
-      description: "世界设定、魔法语言与权威运行时，共同构成一个可生长的世界。",
+      description: "下载 Windows 启动器进入青岚在线世界，阅读《世界书》与赛瓦拉魔法语言。",
       images: [socialImage],
     },
     icons: {

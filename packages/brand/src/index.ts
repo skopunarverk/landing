@@ -47,8 +47,8 @@ export const products: readonly Product[] = [
     name: "ex_mmo_cluster",
     shortName: "Runtime",
     href: "https://github.com/dyzdyz010/ex_mmo_cluster",
-    description: "权威 MMO 世界运行时",
-    status: "planned",
+    description: "驱动青岚在线世界的服务端引擎",
+    status: "available",
   },
 ] as const;
 

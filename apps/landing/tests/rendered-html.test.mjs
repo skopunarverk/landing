@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render(path = "/") {
@@ -14,41 +14,72 @@ async function render(path = "/") {
   );
 }
 
-test("server-renders the Sköpunarverk classic landing page", async () => {
-  const response = await render();
+test("server-renders the unified player-facing Sköpunarverk homepage", async () => {
+  const response = await render("/");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Sköpunarverk｜让世界被书写，也被运行<\/title>/i);
+  assert.match(html, /<title>Sköpunarverk｜让世界被书写，也被亲历<\/title>/i);
   assert.match(html, /让世界被书写/);
+  assert.match(html, /也被亲历/);
+  assert.match(html, /青岚/);
   assert.match(html, /TheWorldBook/);
   assert.match(html, /Sevara/);
-  assert.match(html, /ex_mmo_cluster/);
+  assert.match(html, /下载 Windows 启动器/);
+  assert.match(html, /href="https:\/\/mmo\.hemifuture\.cn\/qinglan\/download\/Voxim_0\.1\.2_x64-setup\.exe"/i);
+  assert.match(html, /href="https:\/\/account\.hemifuture\.cn\/auth"/i);
+  assert.match(html, /981599415/);
+  assert.match(html, /复制群号/);
+  assert.match(html, /orbit-node node-book/);
+  assert.match(html, /orbit-node node-sevara/);
+  assert.match(html, /orbit-node node-qinglan/);
+  assert.match(html, /QINGLAN LIVE/);
+  assert.doesNotMatch(html, /qm\.qq\.com/i);
+  assert.match(html, /\/media\/qinglan-beacon-night\.webp/);
+  assert.match(html, /\/media\/qinglan-water-lotus\.webp/);
+  assert.match(html, /\/media\/qinglan-dusk-pavilion\.webp/);
+  assert.match(html, /\/media\/qinglan-garden-seasons\.webp/);
   assert.match(html, /property="og:image" content="http:\/\/localhost:3000\/og-skopunarverk\.png"/i);
-  assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
   assert.match(html, /class="site-skip-link" href="#top"/i);
   assert.doesNotMatch(html, /href="\/worldbook\/"[^>]*target="_blank"/i);
-});
+  assert.doesNotMatch(html, /href="\/sevara\/"[^>]*target="_blank"/i);
 
-test("server-renders the independent voxel narrative version", async () => {
-  const response = await render("/v2");
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /<title>Sköpunarverk｜让世界真正发生<\/title>/i);
-  assert.match(html, /从被书写到真正发生/);
-  assert.match(html, /WORLD MODEL/);
-  assert.match(html, /机制示例 · 设计目标/);
-  assert.match(html, /全面工程融合尚未开始/);
-  assert.match(html, /体素叙事版/);
-  assert.match(html, /class="site-skip-link" href="#v2-main"/i);
-  assert.doesNotMatch(html, /href="\/worldbook\/"[^>]*target="_blank"/i);
-  assert.match(html, /property="og:image" content="http:\/\/localhost:3000\/og-skopunarverk\.png"/i);
+  // Must not contain /v2 version switcher or legacy Genesis/R&D jargon
+  assert.doesNotMatch(html, /href="\/v2"|体素叙事版|返回原版/i);
   assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
+  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
+  assert.doesNotMatch(
+    html,
+    /协议\s*49|Protocol\s*49|全面工程融合尚未开始|机制示例\s*·\s*设计目标|E1[–-]E3|水体\s*v4|目录\s*v6|UI\s*v0\.5|20261130-qinglan-r4|L0[–-]L5|91\s*号材料|ε\s*=\s*0\.9|Elixir|Rust\s*NIF|QUIC|FastCDC|Ed25519|Tauri|NSIS|Nanite|Lumen|VSM|UE\s*5\.8|服务端权威|零和审计|ex_mmo_cluster/i,
+  );
 });
 
-test("keeps the design system, shared components, and motion contracts explicit", async () => {
+test("removes the legacy /v2 route", async () => {
+  const response = await render("/v2");
+  assert.equal(response.status, 404);
+});
+
+test("keeps curated media assets present and within budget", async () => {
+  const mediaFiles = [
+    "../public/media/qinglan-beacon-night.webp",
+    "../public/media/qinglan-water-lotus.webp",
+    "../public/media/qinglan-dusk-pavilion.webp",
+    "../public/media/qinglan-garden-seasons.webp",
+    "../public/og-skopunarverk.png",
+  ];
+
+  for (const relativePath of mediaFiles) {
+    const fileUrl = new URL(relativePath, import.meta.url);
+    await access(fileUrl);
+    const bytes = (await readFile(fileUrl)).byteLength;
+    if (relativePath.endsWith(".webp")) {
+      assert.ok(bytes <= 250 * 1024, `${relativePath} exceeds 250 KB (${bytes} bytes)`);
+    }
+  }
+});
+
+test("keeps the design system and shared component contracts explicit", async () => {
   const [
     page,
     layout,
@@ -56,15 +87,9 @@ test("keeps the design system, shared components, and motion contracts explicit"
     theme,
     siteConfig,
     siteHeader,
+    downloadSection,
     actionLink,
     sectionHeading,
-    principleList,
-    v2Page,
-    v2Css,
-    voxelWorld,
-    motionField,
-    scheduler,
-    revealManager,
     packageJson,
   ] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
@@ -73,47 +98,29 @@ test("keeps the design system, shared components, and motion contracts explicit"
     readFile(new URL("../app/styles/theme.css", import.meta.url), "utf8"),
     readFile(new URL("../app/lib/site.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/components/site/SiteHeader.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/site/DownloadSection.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/ui/ActionLink.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/ui/SectionHeading.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/ui/PrincipleList.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/v2.module.css", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/VoxelWorld.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/MotionField.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/motion/animationScheduler.ts", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/motion/RevealManager.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /Project Constellation/);
+  assert.match(page, /DownloadSection/);
   assert.match(layout, /lang="zh-CN"/);
   assert.match(layout, /new URL\("\/og-skopunarverk\.png", metadataBase\)/);
   assert.match(css, /@import "tailwindcss"/);
   assert.match(css, /@import "\.\/styles\/theme\.css"/);
   assert.match(theme, /@theme inline/);
-  assert.match(theme, /\[data-visual="voxel"\]/);
+  assert.doesNotMatch(theme, /data-visual="voxel"/);
   assert.match(siteConfig, /from "@skopunarverk\/brand"/);
+  assert.match(siteConfig, /launcherRelease/);
   assert.match(packageJson, /"@skopunarverk\/brand": "workspace:\*"/);
   assert.match(packageJson, /"@skopunarverk\/ui": "workspace:\*"/);
   assert.match(layout, /import "@skopunarverk\/ui\/styles\.css"/);
   assert.match(siteHeader, /SiteHeader/);
+  assert.doesNotMatch(siteHeader, /VersionSwitcher/);
+  assert.match(downloadSection, /DownloadSection/);
   assert.match(actionLink, /ActionLink/);
   assert.match(sectionHeading, /SectionHeading/);
-  assert.match(principleList, /PrincipleList/);
-  assert.match(v2Page, /VoxelWorld/);
-  assert.match(v2Page, /已有基础/);
-  assert.match(v2Page, /正在推进/);
-  assert.match(v2Page, /设计目标/);
-  assert.match(v2Css, /:hover/);
-  assert.match(v2Css, /:active/);
-  assert.match(v2Css, /:focus-visible/);
-  assert.match(v2Css, /prefers-reduced-motion: reduce/);
-  assert.match(voxelWorld, /createAnimationScheduler/);
-  assert.match(motionField, /createAnimationScheduler/);
-  assert.match(scheduler, /IntersectionObserver/);
-  assert.match(scheduler, /visibilitychange/);
-  assert.match(scheduler, /prefers-reduced-motion/);
-  assert.match(revealManager, /data-v2-reveal-ready/);
   assert.match(packageJson, /"name": "@skopunarverk\/landing"/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 });
@@ -121,24 +128,27 @@ test("keeps the design system, shared components, and motion contracts explicit"
 test("keeps every shared React component in its own file", async () => {
   const sharedComponents = [
     ["ActionLink", "../app/components/ui/ActionLink.tsx"],
+    ["CopyTextButton", "../app/components/ui/CopyTextButton.tsx"],
     ["Eyebrow", "../app/components/ui/Eyebrow.tsx"],
     ["MetricStrip", "../app/components/ui/MetricStrip.tsx"],
     ["PageContainer", "../app/components/ui/PageContainer.tsx"],
-    ["PrincipleList", "../app/components/ui/PrincipleList.tsx"],
     ["SectionHeading", "../app/components/ui/SectionHeading.tsx"],
     ["StatusBadge", "../app/components/ui/StatusBadge.tsx"],
     ["BrandLockup", "../app/components/site/BrandLockup.tsx"],
+    ["DownloadSection", "../app/components/site/DownloadSection.tsx"],
     ["NavigationLinks", "../app/components/site/NavigationLinks.tsx"],
     ["SiteFooter", "../app/components/site/SiteFooter.tsx"],
     ["SiteHeader", "../app/components/site/SiteHeader.tsx"],
-    ["VersionSwitcher", "../app/components/site/VersionSwitcher.tsx"],
-    ["RevealManager", "../app/components/motion/RevealManager.tsx"],
   ];
 
   for (const [componentName, relativePath] of sharedComponents) {
     const source = await readFile(new URL(relativePath, import.meta.url), "utf8");
     assert.match(source, new RegExp(`export function ${componentName}\\b`));
-    assert.equal(source.match(/^export function /gm)?.length, 1, `${relativePath} must define exactly one public component`);
+    assert.equal(
+      source.match(/^export function /gm)?.length,
+      1,
+      `${relativePath} must define exactly one public component`,
+    );
   }
 });
 

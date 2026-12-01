@@ -5,7 +5,7 @@
   --theme-line: rgba(154, 170, 225, 0.16);
   --theme-fg: #f5f7ff;
   --theme-fg-muted: #b7bdd2;
-  --theme-fg-dim: #69728f;
+  --theme-fg-dim: #7b84a4;
   --theme-accent-cyan: #61d9ff;
   --theme-accent-violet: #8c7cff;
   --theme-accent-magenta: #ff7bcb;
@@ -13,34 +13,19 @@
   --theme-positive: #79f0cb;
   --theme-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Compatibility aliases for route-specific art that has not moved to utilities. */
+  /* Compatibility aliases for route-specific visual accents. */
   --space-950: var(--theme-canvas);
   --space-900: var(--theme-surface-strong);
   --space-850: var(--theme-surface);
   --star-100: var(--theme-fg);
   --star-300: var(--theme-fg-muted);
-  --star-400: #8e96b2;
+  --star-400: #959eb9;
   --star-500: var(--theme-fg-dim);
   --violet: var(--theme-accent-violet);
   --cyan: var(--theme-accent-cyan);
   --mint: var(--theme-positive);
   --gold: var(--theme-accent-gold);
   --ease-orbit: var(--theme-ease-emphasized);
-}
-
-[data-visual="voxel"] {
-  --theme-canvas: #050714;
-  --theme-surface: #101631;
-  --theme-surface-strong: #090d22;
-  --theme-line: rgba(154, 170, 225, 0.16);
-  --theme-fg: #f5f7ff;
-  --theme-fg-muted: #b7c2e2;
-  --theme-fg-dim: #7f8bb1;
-  --theme-accent-cyan: #7ae7ff;
-  --theme-accent-violet: #8a7cff;
-  --theme-accent-magenta: #ff7bcb;
-  --theme-accent-gold: #fff0a8;
-  --theme-positive: #6ef0b4;
 }
 
 @theme inline {
