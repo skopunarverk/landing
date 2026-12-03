@@ -1,3 +1,4 @@
+@layer base, skopunarverk-ui, components, utilities;
 @import "tailwindcss";
 @import "./styles/theme.css";
 @import "./styles/foundation.css";
@@ -43,13 +44,17 @@
 .node-pulse { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 999px; }
 .node-pulse-gold { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
 .node-pulse-violet { background: var(--violet); box-shadow: 0 0 12px var(--violet); }
+.node-pulse-mint { background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+.node-pulse-magenta { background: var(--theme-accent-magenta); box-shadow: 0 0 12px var(--theme-accent-magenta); }
 .node-pulse-cyan { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-.node-book { left: 2%; top: 22%; }
-.node-sevara { right: 2%; top: 31%; }
-.node-runtime { bottom: 11%; left: 53%; transform: translateX(-50%); }
+.node-book { left: 4%; top: 15%; }
+.node-sevara { right: 4%; top: 15%; }
+.node-sekai { left: 1%; top: 58%; }
+.node-voxim { right: 1%; top: 58%; }
+.node-runtime { bottom: 10%; left: 50%; transform: translateX(-50%); }
 .node-runtime:hover { transform: translate(-50%, -5px); }
 .node-runtime:active { transform: translate(-50%, -1px) scale(.97); }
-.orbit-legend { position: absolute; left: 2%; bottom: 8%; display: grid; grid-template-columns: auto auto 6px; align-items: center; gap: .5rem; font-family: var(--font-mono); font-size: .48rem; letter-spacing: .13em; color: var(--star-500); }
+.orbit-legend { position: absolute; left: 50%; bottom: 1%; transform: translateX(-50%); display: grid; grid-template-columns: auto auto 6px; align-items: center; gap: .5rem; font-family: var(--font-mono); font-size: .48rem; letter-spacing: .13em; color: var(--star-500); }
 .orbit-legend strong { color: var(--mint); font-weight: 500; }
 .orbit-legend i { width: 5px; height: 5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
 
@@ -61,6 +66,8 @@
 .project-card:active { transform: translateY(-3px) scale(.993); transition-duration: .1s; }
 .project-gold { --card-accent: var(--gold); }
 .project-violet { --card-accent: var(--violet); }
+.project-green { --card-accent: var(--mint); }
+.project-pink { --card-accent: var(--theme-accent-magenta); }
 .project-cyan { --card-accent: var(--cyan); }
 .project-index { font-family: var(--font-mono); font-size: .75rem; color: var(--card-accent); }
 .tag { border: 1px solid rgba(255,255,255,.08); border-radius: .45rem; padding: .35rem .55rem; font-family: var(--font-mono); font-size: .52rem; letter-spacing: .06em; color: var(--star-500); background: rgba(255,255,255,.02); }
@@ -87,17 +94,22 @@
 
 @media (max-width: 767px) {
   .coordinate-side, .orbit-legend { display: none; }
-  .orbit-node { padding: .55rem .65rem; }
-  .orbit-node span:last-child { font-size: .63rem; }
-  .node-book { left: -1%; }
-  .node-sevara { right: -1%; }
+  .orbit-node { padding: .5rem .6rem; }
+  .orbit-node span:last-child { font-size: .62rem; }
+  .node-book { left: 0; top: 12%; }
+  .node-sevara { right: 0; top: 12%; }
+  .node-sekai { left: 0; top: 56%; }
+  .node-voxim { right: 0; top: 56%; }
   .node-runtime { bottom: 4%; }
-  .project-card { min-height: 30rem; }
+  .project-card { min-height: 26rem; }
 }
 
 @media (max-width: 420px) {
   .orbit-node small { display: none; }
-  .brand-core { width: 5.8rem; height: 5.8rem; }
-  .node-book { top: 18%; }
-  .node-sevara { top: 31%; }
+  .brand-core { width: 5.5rem; height: 5.5rem; }
+  .node-book { top: 10%; }
+  .node-sevara { top: 10%; }
+  .node-sekai { top: 56%; }
+  .node-voxim { top: 56%; }
+  .node-runtime { bottom: 2%; }
 }

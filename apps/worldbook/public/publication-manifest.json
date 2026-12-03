@@ -119,38 +119,38 @@
     {
       "target": "html",
       "path": "/worldbook/volumes/1-world-basics/magic/",
-      "bytes": 133455,
-      "sha256": "49cb13b259b8cf460f49f745f0231afafde61c88fb878d516a7789a792a0be91"
+      "bytes": 133547,
+      "sha256": "6e87ea948296e37edb10fa7cf624038dd14337bf465aa32cd869349dbe511dce"
     },
     {
       "target": "html",
       "path": "/worldbook/volumes/1-world-basics/geography/",
-      "bytes": 168577,
-      "sha256": "c1de37504049bf098977855f0ce0bc37918efa80838172aea66d4085ff2c1b74"
+      "bytes": 168669,
+      "sha256": "c74cef367f2a8e7946a64260b6d5b3b20552f81161a7f9bd74ae707a8790a894"
     },
     {
       "target": "html",
       "path": "/worldbook/volumes/1-world-basics/observable-laws/",
-      "bytes": 259281,
-      "sha256": "e8747b3a3818b3127a861ee1c582b0032288f3b7585cb6c28538f2cf46ae412d"
+      "bytes": 259373,
+      "sha256": "39c078229ae07b9585724d0740c4177f8468944e76aa1af8dd28ea77c89fc465"
     },
     {
       "target": "html",
       "path": "/worldbook/volumes/2-history-and-social-evolution/magic-and-society/",
-      "bytes": 244046,
-      "sha256": "09817bb8ebae0cfaad10976b823928f3510aa3639d7c87e39140bc28892db9ae"
+      "bytes": 244138,
+      "sha256": "aa39d745817de14d1239a158b075a457ab257ed91d2c9bbbedd69cf78b86e11d"
     },
     {
       "target": "html",
       "path": "/worldbook/volumes/3-culture-and-civilization/religion-and-ritual/",
-      "bytes": 187928,
-      "sha256": "c82d8c52c16e527c2ec46af0d42941948da069fda0657cd0302eac4af33b668c"
+      "bytes": 188020,
+      "sha256": "4b9cbb529cc2056a2946003b660dc49dc219d135e09b90251b0cf646c8231c5a"
     },
     {
       "target": "html",
       "path": "/worldbook/volumes/4-social-life-and-challenges/law-and-society/",
-      "bytes": 250084,
-      "sha256": "937ec03e5fe1381a1767a052ccd40a247264354a3415674cf9da1bd86db02c7b"
+      "bytes": 250176,
+      "sha256": "78a2f40fbeb0e0d5c635fd49d50edbd9471f6157c3308c8bd82fbab1ea0ff785"
     },
     {
       "target": "pdf",

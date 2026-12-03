@@ -6,7 +6,7 @@ export const brand = {
   repository: "https://github.com/Skopunarverk",
 } as const;
 
-export type ProductId = "landing" | "sevara" | "worldbook" | "runtime";
+export type ProductId = "landing" | "sevara" | "worldbook" | "sekai" | "voxim" | "runtime";
 
 export type Product = {
   id: ProductId;
@@ -21,34 +21,50 @@ export const products: readonly Product[] = [
   {
     id: "landing",
     name: "Sköpunarverk",
-    shortName: "Overview",
+    shortName: "总览",
     href: "/",
     description: "项目群入口与共同世界概览",
     status: "available",
   },
   {
-    id: "sevara",
-    name: "Sevara",
-    shortName: "Language",
-    href: "/sevara/",
-    description: "面向权威执行环境的魔法语言",
-    status: "building",
-  },
-  {
     id: "worldbook",
     name: "TheWorldBook",
-    shortName: "World",
+    shortName: "TheWorldBook",
     href: "/worldbook/",
     description: "世界设定、历史、文明与社会生活",
     status: "building",
   },
   {
+    id: "sevara",
+    name: "Sevara",
+    shortName: "Sevara",
+    href: "/sevara/",
+    description: "面向权威执行环境的魔法语言",
+    status: "building",
+  },
+  {
+    id: "sekai",
+    name: "Sekai",
+    shortName: "Sekai",
+    href: "/sekai",
+    description: "物理驱动的球面世界与气候生成器",
+    status: "available",
+  },
+  {
+    id: "voxim",
+    name: "Voxim",
+    shortName: "Voxim",
+    href: "/voxim",
+    description: "UE 5.8 原生体素 MMO 客户端",
+    status: "building",
+  },
+  {
     id: "runtime",
     name: "ex_mmo_cluster",
-    shortName: "Runtime",
-    href: "https://github.com/dyzdyz010/ex_mmo_cluster",
+    shortName: "ex_mmo_cluster",
+    href: "/runtime",
     description: "权威 MMO 世界运行时",
-    status: "planned",
+    status: "building",
   },
 ] as const;
 

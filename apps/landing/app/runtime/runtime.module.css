@@ -1,0 +1,130 @@
+.page {
+  --rt-canvas: #080a0f;
+  --rt-surface: #111520;
+  --rt-surface-strong: #0c0f18;
+  --rt-copper: #f2a65a;
+  --rt-copper-soft: rgba(242, 166, 90, 0.14);
+  --rt-cyan: #61d9ff;
+  --rt-line: rgba(242, 166, 90, 0.16);
+  --rt-line-subtle: rgba(154, 170, 225, 0.14);
+  --rt-ease: var(--theme-ease-emphasized);
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 86% 6%, rgba(242, 166, 90, 0.085), transparent 32rem),
+    radial-gradient(circle at 8% 44%, rgba(97, 217, 255, 0.06), transparent 34rem),
+    var(--rt-canvas);
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page p {
+  margin-block: 0;
+}
+
+.blueprintGrid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  background-image:
+    linear-gradient(rgba(242, 166, 90, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 166, 90, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(97, 217, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(97, 217, 255, 0.02) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+}
+
+.subHeader {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(242, 166, 90, 0.2);
+  background: rgba(9, 11, 17, 0.88);
+  backdrop-filter: blur(20px);
+}
+
+.nodeEmblem {
+  position: relative;
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  border: 1px solid rgba(242, 166, 90, 0.5);
+  border-radius: 0.55rem;
+  background: linear-gradient(145deg, rgba(242, 166, 90, 0.14), rgba(14, 18, 28, 0.96));
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--rt-copper);
+  box-shadow: 0 0 22px rgba(242, 166, 90, 0.12);
+}
+
+.copperGradient {
+  color: transparent;
+  background: linear-gradient(100deg, #fff5e6 0%, #ffd099 36%, #f2a65a 68%, #7ae7ff 100%);
+  background-clip: text;
+}
+
+.telemetryPanel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(242, 166, 90, 0.24);
+  border-radius: 1.25rem;
+  background: linear-gradient(160deg, rgba(20, 24, 36, 0.9), rgba(9, 12, 19, 0.96));
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.52);
+}
+
+.telemetryPanel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 166, 90, 0.72), rgba(97, 217, 255, 0.45), transparent);
+}
+
+.specCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rt-line-subtle);
+  border-radius: 1.2rem;
+  background: rgba(15, 19, 30, 0.72);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.26);
+  transition: transform 0.28s var(--rt-ease), border-color 0.28s, background 0.28s;
+}
+
+.specCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 166, 90, 0.42);
+  background: rgba(19, 24, 38, 0.88);
+}
+
+.specCard:active {
+  transform: translateY(-1px);
+}
+
+.boundaryBox {
+  border: 1px solid rgba(242, 166, 90, 0.28);
+  border-radius: 1.15rem;
+  background: linear-gradient(135deg, rgba(242, 166, 90, 0.06), rgba(97, 217, 255, 0.03));
+}
+
+.wireBanner {
+  font-family: var(--font-mono);
+  border: 1px solid rgba(97, 217, 255, 0.22);
+  border-radius: 0.9rem;
+  background: rgba(7, 10, 17, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specCard {
+    transition: none;
+  }
+
+  .specCard:hover {
+    transform: none;
+  }
+}

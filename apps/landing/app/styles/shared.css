@@ -3,6 +3,10 @@
 .site-skip-link { position: fixed; z-index: 100; top: .75rem; left: .75rem; min-height: 44px; display: inline-flex; align-items: center; padding: .7rem 1rem; border-radius: var(--radius-control); color: var(--theme-canvas); background: var(--theme-accent-cyan); font-size: .75rem; font-weight: 700; transform: translateY(-180%); transition: transform .18s var(--theme-ease-emphasized); }
 .site-skip-link:focus { transform: translateY(0); }
 
+html[data-v2-reveal-ready="true"] [data-v2-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .75s var(--theme-ease-emphasized), transform .75s var(--theme-ease-emphasized); }
+html[data-v2-reveal-ready="true"] [data-v2-reveal][data-v2-visible="true"] { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  [data-v2-reveal] { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

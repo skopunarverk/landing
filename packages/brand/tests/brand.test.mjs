@@ -6,5 +6,5 @@ test("keeps brand data framework-neutral", async () => {
   const source = await readFile(new URL("../src/index.ts", import.meta.url), "utf8");
   assert.match(source, /Sköpunarverk/);
   assert.doesNotMatch(source, /from ["'](?:react|astro)/);
-  for (const route of ["/", "/sevara/", "/worldbook/"]) assert.ok(source.includes(route));
+  for (const route of ["/", "/sevara/", "/worldbook/", "/sekai", "/voxim", "/runtime"]) assert.ok(source.includes(route));
 });

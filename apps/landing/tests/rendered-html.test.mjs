@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render(path = "/") {
@@ -14,7 +14,7 @@ async function render(path = "/") {
   );
 }
 
-test("server-renders the Sköpunarverk classic landing page", async () => {
+test("server-renders the Sköpunarverk overall homepage with all five projects", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
@@ -24,7 +24,16 @@ test("server-renders the Sköpunarverk classic landing page", async () => {
   assert.match(html, /让世界被书写/);
   assert.match(html, /TheWorldBook/);
   assert.match(html, /Sevara/);
+  assert.match(html, /Sekai/);
+  assert.match(html, /Voxim/);
   assert.match(html, /ex_mmo_cluster/);
+  assert.match(html, /href="\/worldbook\/"/);
+  assert.match(html, /href="\/sevara\/"/);
+  assert.match(html, /href="\/sekai"/);
+  assert.match(html, /href="\/voxim"/);
+  assert.match(html, /href="\/runtime"/);
+  assert.match(html, /sk-product-nav/);
+  assert.doesNotMatch(html, /href="\/v2"/);
   assert.match(html, /property="og:image" content="http:\/\/localhost:3000\/og-skopunarverk\.png"/i);
   assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
@@ -32,23 +41,105 @@ test("server-renders the Sköpunarverk classic landing page", async () => {
   assert.doesNotMatch(html, /href="\/worldbook\/"[^>]*target="_blank"/i);
 });
 
-test("server-renders the independent voxel narrative version", async () => {
+test("returns 404 for removed v2 route", async () => {
   const response = await render("/v2");
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /<title>Sköpunarverk｜让世界真正发生<\/title>/i);
-  assert.match(html, /从被书写到真正发生/);
-  assert.match(html, /WORLD MODEL/);
-  assert.match(html, /机制示例 · 设计目标/);
-  assert.match(html, /全面工程融合尚未开始/);
-  assert.match(html, /体素叙事版/);
-  assert.match(html, /class="site-skip-link" href="#v2-main"/i);
-  assert.doesNotMatch(html, /href="\/worldbook\/"[^>]*target="_blank"/i);
-  assert.match(html, /property="og:image" content="http:\/\/localhost:3000\/og-skopunarverk\.png"/i);
-  assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
-  assert.match(html, /data-nebula-field="true"/i);
-  assert.match(html, /id="v2-cta"/i);
-  assert.match(html, /aria-hidden="true"[^>]*data-nebula-field="true"|data-nebula-field="true"[^>]*aria-hidden="true"/i);
+  assert.equal(response.status, 404);
+});
+
+test("server-renders the Sekai multi-page cartographic site", async () => {
+  const routes = [
+    ["/sekai", /经得起物理推敲/, /\/sekai\/globe-3d-dark\.webp/],
+    ["/sekai/climate", /Stommel/, /DiagnosticSeasonalV1/],
+    ["/sekai/gallery", /六组可复现实机视图/, /\/sekai\/climate-koppen-wind\.webp/],
+    ["/sekai/roadmap", /社会层 WIP/, /M1/],
+  ];
+
+  for (const [route, patternA, patternB] of routes) {
+    const response = await render(route);
+    assert.equal(response.status, 200, `${route} must return 200`);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+    const html = await response.text();
+    assert.match(html, patternA);
+    assert.match(html, patternB);
+    assert.match(html, /sk-product-nav/);
+    assert.match(html, /class="site-skip-link" href="#sekai-main"/i);
+    assert.match(html, /https:\/\/hemifuture\.github\.io\/sekai\//);
+    assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
+  }
+
+  const homeHtml = await (await render("/sekai")).text();
+  assert.match(homeHtml, /<title>Sekai｜物理驱动的球面世界与气候生成器 · Sköpunarverk<\/title>/i);
+  assert.match(homeHtml, /property="og:image" content="http:\/\/localhost:3000\/sekai\/og-sekai\.png"/i);
+
+  for (const asset of [
+    "globe-3d-dark.webp",
+    "climate-koppen-wind.webp",
+    "ocean-currents-dark.webp",
+    "equal-earth-relief.webp",
+    "coastline-lod.webp",
+    "minerals-dark.webp",
+    "og-sekai.png",
+  ]) {
+    await access(new URL(`../public/sekai/${asset}`, import.meta.url));
+  }
+});
+
+test("server-renders the Voxim multi-page UE 5.8 client site", async () => {
+  const routes = [
+    ["/voxim", /体素为世界真值/, /\/voxim\/qinglan-dusk\.webp/],
+    ["/voxim/rendering", /Nanite/, /SM_VoximMaster/],
+    ["/voxim/gameplay", /素石 · 玉衡/, /\/voxim\/spell-workshop\.webp/],
+    ["/voxim/gallery", /六组 UE 5\.8 实机画面/, /\/voxim\/seasons-foliage\.webp/],
+  ];
+
+  for (const [route, patternA, patternB] of routes) {
+    const response = await render(route);
+    assert.equal(response.status, 200, `${route} must return 200`);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+    const html = await response.text();
+    assert.match(html, patternA);
+    assert.match(html, patternB);
+    assert.match(html, /sk-product-nav/);
+    assert.match(html, /class="site-skip-link" href="#voxim-main"/i);
+    assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
+  }
+
+  const homeHtml = await (await render("/voxim")).text();
+  assert.match(homeHtml, /<title>Voxim｜UE 5\.8 原生体素 MMO 客户端 · Sköpunarverk<\/title>/i);
+  assert.match(homeHtml, /property="og:image" content="http:\/\/localhost:3000\/voxim\/og-voxim\.png"/i);
+
+  for (const asset of [
+    "qinglan-dusk.webp",
+    "qinglan-night.webp",
+    "ruyuan-garden.webp",
+    "spell-workshop.webp",
+    "prefab-editor-v05.webp",
+    "seasons-foliage.webp",
+    "og-voxim.png",
+  ]) {
+    await access(new URL(`../public/voxim/${asset}`, import.meta.url));
+  }
+});
+
+test("server-renders the ex_mmo_cluster multi-page runtime site", async () => {
+  const routes = [
+    ["/runtime", /每个体素皆为服务端真值/, /voxim_server/],
+    ["/runtime/architecture", /gate_server/, /mmo_contracts/],
+    ["/runtime/simulation", /7 层人体热力学/, /sevara-ir-v1/],
+    ["/runtime/npc", /人机同权/, /SpendBudget/],
+  ];
+
+  for (const [route, patternA, patternB] of routes) {
+    const response = await render(route);
+    assert.equal(response.status, 200, `${route} must return 200`);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+    const html = await response.text();
+    assert.match(html, patternA);
+    assert.match(html, patternB);
+    assert.match(html, /sk-product-nav/);
+    assert.match(html, /class="site-skip-link" href="#runtime-main"/i);
+    assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
+  }
 });
 
 test("keeps the design system, shared components, and motion contracts explicit", async () => {
@@ -57,16 +148,12 @@ test("keeps the design system, shared components, and motion contracts explicit"
     layout,
     css,
     theme,
+    sharedCss,
     siteConfig,
     siteHeader,
     actionLink,
     sectionHeading,
     principleList,
-    v2Page,
-    v2Css,
-    voxelWorld,
-    nebulaField,
-    scheduler,
     revealManager,
     packageJson,
   ] = await Promise.all([
@@ -74,16 +161,12 @@ test("keeps the design system, shared components, and motion contracts explicit"
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/styles/theme.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/styles/shared.css", import.meta.url), "utf8"),
     readFile(new URL("../app/lib/site.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/components/site/SiteHeader.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/ui/ActionLink.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/ui/SectionHeading.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/ui/PrincipleList.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/v2.module.css", import.meta.url), "utf8"),
-    readFile(new URL("../app/v2/VoxelWorld.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/nebula/NebulaField.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/motion/animationScheduler.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/components/motion/RevealManager.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
@@ -95,6 +178,7 @@ test("keeps the design system, shared components, and motion contracts explicit"
   assert.match(css, /@import "\.\/styles\/theme\.css"/);
   assert.match(theme, /@theme inline/);
   assert.match(theme, /\[data-visual="voxel"\]/);
+  assert.match(sharedCss, /prefers-reduced-motion: reduce/);
   assert.match(siteConfig, /from "@skopunarverk\/brand"/);
   assert.match(packageJson, /"@skopunarverk\/brand": "workspace:\*"/);
   assert.match(packageJson, /"@skopunarverk\/ui": "workspace:\*"/);
@@ -103,19 +187,6 @@ test("keeps the design system, shared components, and motion contracts explicit"
   assert.match(actionLink, /ActionLink/);
   assert.match(sectionHeading, /SectionHeading/);
   assert.match(principleList, /PrincipleList/);
-  assert.match(v2Page, /VoxelWorld/);
-  assert.match(v2Page, /已有基础/);
-  assert.match(v2Page, /正在推进/);
-  assert.match(v2Page, /设计目标/);
-  assert.match(v2Css, /:hover/);
-  assert.match(v2Css, /:active/);
-  assert.match(v2Css, /:focus-visible/);
-  assert.match(v2Css, /prefers-reduced-motion: reduce/);
-  assert.match(voxelWorld, /createAnimationScheduler/);
-  assert.match(nebulaField, /createAnimationScheduler/);
-  assert.match(scheduler, /IntersectionObserver/);
-  assert.match(scheduler, /visibilitychange/);
-  assert.match(scheduler, /prefers-reduced-motion/);
   assert.match(revealManager, /data-v2-reveal-ready/);
   assert.match(packageJson, /"name": "@skopunarverk\/landing"/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
@@ -134,7 +205,6 @@ test("keeps every shared React component in its own file", async () => {
     ["NavigationLinks", "../app/components/site/NavigationLinks.tsx"],
     ["SiteFooter", "../app/components/site/SiteFooter.tsx"],
     ["SiteHeader", "../app/components/site/SiteHeader.tsx"],
-    ["VersionSwitcher", "../app/components/site/VersionSwitcher.tsx"],
     ["RevealManager", "../app/components/motion/RevealManager.tsx"],
   ];
 

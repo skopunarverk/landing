@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import "@skopunarverk/brand/tokens.css";
-import "@skopunarverk/ui/styles.css";
 import "./globals.css";
+import "@skopunarverk/ui/styles.css";
 import { siteConfig } from "./lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,19 +19,19 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase,
     title,
     description,
-    keywords: [siteConfig.name, "TheWorldBook", "Sevara", "MMO", "世界观", "魔法语言", "体素世界"],
+    keywords: [siteConfig.name, "TheWorldBook", "Sevara", "Sekai", "Voxim", "ex_mmo_cluster", "MMO", "UE 5.8", "世界观", "魔法语言", "球面世界生成器", "物理气候", "体素世界"],
     openGraph: {
       title,
-      description: "世界设定、魔法语言与权威运行时，共同构成一个可生长的世界。",
+      description: "TheWorldBook 世界设定、Sevara 魔法语言、Sekai 物理气候世界生成、Voxim UE 5.8 客户端与 ex_mmo_cluster 权威服务端，共同构成一个可生长的世界。",
       type: "website",
       locale: "zh_CN",
       url: metadataBase,
-      images: [{ url: socialImage, width: 1730, height: 909, alt: `${siteConfig.name} 漂浮体素世界` }],
+      images: [{ url: socialImage, width: 1730, height: 909, alt: `${siteConfig.name} 项目群总览` }],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: "世界设定、魔法语言与权威运行时，共同构成一个可生长的世界。",
+      description: "TheWorldBook 世界设定、Sevara 魔法语言、Sekai 物理气候世界生成、Voxim UE 5.8 客户端与 ex_mmo_cluster 权威服务端，共同构成一个可生长的世界。",
       images: [socialImage],
     },
     icons: {

@@ -5,7 +5,7 @@
 - 面向用户的唯一项目名：`Sköpunarverk`。
 - 全大写展示：`SKÖPUNARVERK`。
 - npm、路径与机器标识：`skopunarverk`。
-- `TheWorldBook`、`Sevara`、`ex_mmo_cluster` 是真实子项目名，不做品牌替换。
+- `TheWorldBook`、`Sevara`、`Sekai`、`Voxim`、`ex_mmo_cluster` 是真实子项目名，不做品牌替换。
 - `Genesis` 只表示本地顶层协作工作区，不再出现在 landing 的对外界面与元数据中。
 
 品牌名称、描述、链接和版本列表统一维护在 `app/lib/site.ts`。
@@ -83,7 +83,7 @@ app/v2/v2.module.css                  voxel 专属艺术效果
 
 ## 6. 验收
 
-- `/` 与 `/v2` 均需通过 SSR 渲染测试。
+- `/`、`/sekai/*`、`/voxim/*` 与 `/runtime/*` 均需通过 SSR 渲染测试。
 - 运行 `npm test` 和 `npm run lint`。
 - 浏览器至少检查桌面、平板、390px 手机宽度。
 - 检查版本切换、键盘焦点、横向溢出、控制台错误和 reduced-motion 降级。

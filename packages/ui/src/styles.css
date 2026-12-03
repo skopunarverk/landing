@@ -20,13 +20,20 @@
     backdrop-filter: blur(24px) saturate(125%);
   }
 
-  .sk-header__inner,
+  .sk-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 3.75rem;
+  }
+
   .sk-footer__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
-    min-height: 4.75rem;
+    min-height: 7.5rem;
   }
 
   .sk-brand {
@@ -108,8 +115,9 @@
   }
 
   .sk-product-nav a {
-    padding: 0.72rem 0.9rem;
+    padding: 0.55rem 0.8rem;
     border: 1px solid transparent;
+    white-space: nowrap;
   }
 
   .sk-product-nav a[aria-current="page"],
