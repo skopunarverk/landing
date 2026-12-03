@@ -7,7 +7,7 @@ import { ActionLink } from "../components/ui/ActionLink";
 import { PageContainer } from "../components/ui/PageContainer";
 import styles from "./voxim.module.css";
 
-export type VoximSection = "overview" | "rendering" | "gameplay" | "gallery";
+export type VoximSection = "overview" | "rendering" | "magic" | "gameplay" | "gallery";
 
 export type VoximFrameProps = {
   active: VoximSection;
@@ -17,7 +17,8 @@ export type VoximFrameProps = {
 const voximNav: readonly { id: VoximSection; label: string; href: string }[] = [
   { id: "overview", label: "概览", href: "/voxim" },
   { id: "rendering", label: "渲染与视听", href: "/voxim/rendering" },
-  { id: "gameplay", label: "青岚与玩法", href: "/voxim/gameplay" },
+  { id: "magic", label: "魔法与动量", href: "/voxim/magic" },
+  { id: "gameplay", label: "青岚与建造", href: "/voxim/gameplay" },
   { id: "gallery", label: "实机图集", href: "/voxim/gallery" },
 ] as const;
 

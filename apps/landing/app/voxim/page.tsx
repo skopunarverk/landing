@@ -14,7 +14,7 @@ import styles from "./voxim.module.css";
 export const metadata: Metadata = {
   title: `Voxim｜UE 5.8 原生体素 MMO 客户端 · ${siteConfig.name}`,
   description:
-    "Voxim 是 Sköpunarverk 的 Unreal Engine 5.8 原生体素 MMO 客户端：通过不可变渲染快照将微格体素完整接入 Nanite、Lumen 与 VSM，呈现青岚驿、Sevara 法术工坊、Prefab 编辑器与 4D 音频。",
+    "Voxim 是 Sköpunarverk 的 Unreal Engine 5.8 原生体素 MMO 客户端：通过不可变渲染快照将微格体素完整接入 Nanite、Lumen 与 VSM，呈现青岚驿、Sevara 法术工坊、Hello 54 动量力场、Prefab 编辑器与 4D 音频。",
   openGraph: {
     title: `Voxim｜UE 5.8 原生体素 MMO 客户端 · ${siteConfig.name}`,
     description:
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `Voxim｜UE 5.8 原生体素 MMO 客户端 · ${siteConfig.name}`,
-    description: "Unreal Engine 5.8 原生体素 MMO 客户端：Nanite/Lumen 实时光影、青岚驿与 Sevara 法术工坊。",
+    description: "Unreal Engine 5.8 原生体素 MMO 客户端：Nanite/Lumen 实时光影、青岚驿、动量力场与 Sevara 法术工坊。",
     images: ["/voxim/og-voxim.png"],
   },
 };
@@ -52,15 +52,15 @@ export default function VoximPage() {
           <p className="mt-7 max-w-xl text-base leading-8 text-fg-muted sm:text-[1.05rem] sm:leading-9">
             <strong className="text-white">Voxim</strong> 是连接{" "}
             <a href={siteConfig.links.runtime} className="font-semibold text-accent-cyan underline decoration-accent-cyan/45 underline-offset-4 hover:text-white">ex_mmo_cluster</a>{" "}
-            的唯一 Unreal Engine 5.8 客户端。它从第一天起将“世界是什么”与“如何被 UE 渲染”彻底解耦，通过版本化不可变快照把体素地形与微格建筑送入 Nanite、Lumen 与 VSM，呈现青岚庭院、Sevara 法术工坊与体素拼装创作。
+            的唯一 Unreal Engine 5.8 客户端。它将“世界是什么”与“如何被 UE 渲染”彻底解耦，通过版本化不可变快照把体素地形与微格建筑完整接入 Nanite、Lumen 与 VSM，呈现青岚驿、Sevara 法术工坊、动量力场与 4D 音频。
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <ActionLink variant="primary" shape="rounded" href="/voxim/rendering" endIcon="→" iconMotion="none">
-              查看渲染与视听架构
+            <ActionLink variant="primary" shape="rounded" href="/voxim/magic" endIcon="→" iconMotion="none">
+              探索魔法、动量与 VFX
             </ActionLink>
-            <ActionLink variant="secondary" shape="rounded" href="/voxim/gameplay" endIcon="→" iconMotion="none">
-              探索青岚玩法与工坊
+            <ActionLink variant="secondary" shape="rounded" href="/voxim/rendering" endIcon="→" iconMotion="none">
+              查看渲染与 4D 音频
             </ActionLink>
             <ActionLink variant="quiet" shape="rounded" href={siteConfig.links.voximRepo} target="_blank" endIcon="↗">
               GitHub 源码
@@ -72,7 +72,7 @@ export default function VoximPage() {
             metrics={[
               { value: "UE 5.8", label: "Nanite · Lumen · VSM" },
               { value: "Hello 54", label: "青岚内测 20261202-r4" },
-              { value: "62 项", label: "48 kHz 24-bit 4D 音频" },
+              { value: "16 / 62", label: "魔法预设与 24-bit 干声" },
             ]}
           />
         </div>
@@ -113,30 +113,30 @@ export default function VoximPage() {
         <SectionHeading
           appearance="voxel"
           reveal
-          eyebrow="CLIENT ARCHITECTURE · THREE DEEP DIVES"
+          eyebrow="CLIENT ARCHITECTURE · FOUR DEEP DIVES"
           title={
             <>
-              三个站内专页，
+              四个站内专页，
               <br />
-              拆解渲染管线、玩法工具与实机画面。
+              完整展开渲染、魔法、玩法与图集。
             </>
           }
           description="客户端只做预测与沉浸呈现，绝不伪造世界真值；所有体素修改、材料余额、法术能耗与人体状态均与 ex_mmo_cluster 实时对齐。"
         />
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {voximSubpages.map((door) => (
             <a
               key={door.href}
               href={door.href}
               data-v2-reveal
-              className={`${styles.stoneCard} group flex flex-col p-6 outline-none focus-visible:outline-2 focus-visible:outline-accent-cyan sm:p-7`}
+              className={`${styles.stoneCard} group flex flex-col p-6 outline-none focus-visible:outline-2 focus-visible:outline-accent-cyan`}
             >
               <div className="flex items-center justify-between gap-3">
                 <StatusBadge tone={door.tone} dot>{door.badge}</StatusBadge>
                 <span className="font-mono text-xs text-fg-dim">{door.index}</span>
               </div>
-              <h3 className="mt-7 text-2xl font-semibold tracking-[-0.03em] text-white">{door.title}</h3>
+              <h3 className="mt-7 text-xl font-semibold tracking-[-0.03em] text-white">{door.title}</h3>
               <p className="mt-3 text-sm leading-7 text-fg-muted">{door.summary}</p>
               <span className="mt-auto inline-flex items-center gap-2 border-t border-white/10 pt-5 font-mono text-xs text-[#f4b860] transition-colors group-hover:text-white">
                 {door.cta} <span aria-hidden="true">→</span>
@@ -144,21 +144,43 @@ export default function VoximPage() {
             </a>
           ))}
         </div>
+
+        <figure data-v2-reveal className={`${styles.stageFrame} mt-8`}>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3 font-mono text-[0.62rem]">
+            <span className="text-[#f4b860]">SIGNATURE PROOF · ORTHOGONAL VOXEL BLAST (2600K HOT VS 0K COLD)</span>
+            <a href="/voxim/magic" className="text-[#5de0c0] hover:text-white">进入魔法与动量专页 →</a>
+          </div>
+          <div className="bg-[#06090c] p-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/voxim/fireblast-hot-vs-cold.webp"
+              alt="Voxim NS_FireBlast 热爆 2600K 与冷爆 0K 六帧正交对照时间线"
+              width={1920}
+              height={441}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full rounded-lg"
+            />
+          </div>
+          <figcaption className="border-t border-white/10 px-5 py-4 text-xs leading-6 text-fg-muted">
+            <strong className="text-white">物理正交的全体素爆裂：</strong>上排 2600K 热爆火球与下排 0K 冷爆气浪共享同一力学冲击波穹顶，热辐射与冲击波互不耦合，配合 4D 回吸真空音频呈现。
+          </figcaption>
+        </figure>
       </PageContainer>
 
       <PageContainer as="section" id="showcase" className="scroll-mt-24 pb-24 pt-10 sm:pb-32">
         <SectionHeading
           appearance="voxel"
           reveal
-          eyebrow="LIVE CAPTURES · QINGLAN R4 & TREE GALLERY"
+          eyebrow="LIVE CAPTURES · 10 IN-ENGINE SHOTS"
           title={
             <>
-              六组实机画面，
+              十组实机画面，
               <br />
-              看体素世界如何被光影与交互点亮。
+              看体素世界如何被光影与物理点亮。
             </>
           }
-          description="覆盖青岚暮色/夜色、如园园林、Sevara 原语法术工坊、Prefab 编辑器 v0.5 与四季林木；点击主图可全屏检视细节。"
+          description="支持按「青岚与园林 / 魔法与特效 / 建造与生态」分类筛选，点击任意主图可全屏检视细节。"
         />
         <VoximGallery />
       </PageContainer>

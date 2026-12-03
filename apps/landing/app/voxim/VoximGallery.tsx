@@ -3,14 +3,42 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/app/lib/cn";
 import { StatusBadge } from "../components/ui/StatusBadge";
-import { voximScreenshots } from "./voximData";
+import { type VoximCaptureCategory, voximScreenshots } from "./voximData";
 import styles from "./voxim.module.css";
 
+type FilterValue = "all" | VoximCaptureCategory;
+
+const filters: readonly { id: FilterValue; label: string }[] = [
+  { id: "all", label: "全部 10 组" },
+  { id: "world", label: "青岚与园林" },
+  { id: "magic", label: "魔法与特效" },
+  { id: "craft", label: "建造与生态" },
+] as const;
+
 export function VoximGallery() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [filter, setFilter] = useState<FilterValue>("all");
+  const [activeId, setActiveId] = useState<string>(voximScreenshots[0].id);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const active = voximScreenshots[activeIndex] ?? voximScreenshots[0];
+  const visibleShots = filter === "all"
+    ? voximScreenshots
+    : voximScreenshots.filter((shot) => shot.category === filter);
+
+  const currentIdx = Math.max(
+    0,
+    visibleShots.findIndex((shot) => shot.id === activeId),
+  );
+  const active = visibleShots[currentIdx] ?? visibleShots[0];
+
+  const handleFilterChange = (nextFilter: FilterValue) => {
+    setFilter(nextFilter);
+    const nextList = nextFilter === "all"
+      ? voximScreenshots
+      : voximScreenshots.filter((shot) => shot.category === nextFilter);
+    if (!nextList.some((shot) => shot.id === activeId) && nextList[0]) {
+      setActiveId(nextList[0].id);
+    }
+  };
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -18,17 +46,46 @@ export function VoximGallery() {
       if (event.key === "Escape") {
         setLightboxOpen(false);
       } else if (event.key === "ArrowRight") {
-        setActiveIndex((current) => (current + 1) % voximScreenshots.length);
+        const next = visibleShots[(currentIdx + 1) % visibleShots.length];
+        if (next) setActiveId(next.id);
       } else if (event.key === "ArrowLeft") {
-        setActiveIndex((current) => (current - 1 + voximScreenshots.length) % voximScreenshots.length);
+        const prev = visibleShots[(currentIdx - 1 + visibleShots.length) % visibleShots.length];
+        if (prev) setActiveId(prev.id);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightboxOpen]);
+  }, [lightboxOpen, currentIdx, visibleShots]);
 
   return (
-    <div className="mt-12 space-y-5">
+    <div className="mt-10 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div role="group" aria-label="截图分类筛选" className="flex flex-wrap gap-2">
+          {filters.map((item) => {
+            const selected = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => handleFilterChange(item.id)}
+                className={cn(
+                  "inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-accent-cyan",
+                  selected
+                    ? "border-[#f4b860]/60 bg-[#f4b860]/15 text-white"
+                    : "border-white/12 bg-white/[0.03] text-fg-muted hover:border-white/25 hover:text-white",
+                )}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="font-mono text-[0.62rem] tracking-[0.1em] text-fg-dim">
+          {currentIdx + 1} / {visibleShots.length} · 点击主图全屏放大
+        </span>
+      </div>
+
       <div className={styles.stageFrame}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -52,17 +109,20 @@ export function VoximGallery() {
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
-          className={cn(styles.stageImageWrap, "block cursor-zoom-in border-0 p-0 text-left outline-none focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent-cyan")}
+          className={cn(
+            styles.stageImageWrap,
+            "block cursor-zoom-in border-0 p-0 text-left outline-none focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent-cyan",
+          )}
           aria-label={`放大查看：${active.title}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={active.src}
             alt={active.alt}
-            width={1536}
-            height={864}
+            width={active.width}
+            height={active.height}
             decoding="async"
-            className={styles.stageImage}
+            className={cn(styles.stageImage, active.fit === "contain" && styles.stageImageContain)}
           />
         </button>
 
@@ -89,17 +149,17 @@ export function VoximGallery() {
       <div
         role="tablist"
         aria-label="Voxim 实机截图视图切换"
-        className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
       >
-        {voximScreenshots.map((shot, index) => {
-          const isSelected = index === activeIndex;
+        {visibleShots.map((shot, index) => {
+          const isSelected = shot.id === active.id;
           return (
             <button
               key={shot.id}
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => setActiveId(shot.id)}
               className={cn(styles.thumbButton, isSelected && styles.thumbButtonActive)}
             >
               <div className="relative aspect-video w-full overflow-hidden bg-[#060a0b]">
@@ -107,14 +167,14 @@ export function VoximGallery() {
                 <img
                   src={shot.src}
                   alt={shot.shortLabel}
-                  width={1536}
-                  height={864}
+                  width={shot.width}
+                  height={shot.height}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover"
+                  className={cn("h-full w-full", shot.fit === "contain" ? "object-contain p-1" : "object-cover")}
                 />
                 <span className="absolute bottom-1.5 left-1.5 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[0.52rem] tracking-[0.08em] text-white/85">
-                  0{index + 1}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
               <div className="flex flex-1 flex-col justify-between gap-1 p-2.5">
@@ -148,7 +208,10 @@ export function VoximGallery() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setActiveIndex((current) => (current - 1 + voximScreenshots.length) % voximScreenshots.length)}
+                  onClick={() => {
+                    const prev = visibleShots[(currentIdx - 1 + visibleShots.length) % visibleShots.length];
+                    if (prev) setActiveId(prev.id);
+                  }}
                   className="inline-flex min-h-9 items-center rounded-full border border-white/15 bg-white/[0.04] px-3 text-xs text-fg-muted hover:border-[#5de0c0]/60 hover:text-white focus-visible:outline-2 focus-visible:outline-accent-cyan"
                   aria-label="上一张截图"
                 >
@@ -156,7 +219,10 @@ export function VoximGallery() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveIndex((current) => (current + 1) % voximScreenshots.length)}
+                  onClick={() => {
+                    const next = visibleShots[(currentIdx + 1) % visibleShots.length];
+                    if (next) setActiveId(next.id);
+                  }}
                   className="inline-flex min-h-9 items-center rounded-full border border-white/15 bg-white/[0.04] px-3 text-xs text-fg-muted hover:border-[#5de0c0]/60 hover:text-white focus-visible:outline-2 focus-visible:outline-accent-cyan"
                   aria-label="下一张截图"
                 >
@@ -176,8 +242,8 @@ export function VoximGallery() {
               <img
                 src={active.src}
                 alt={active.alt}
-                width={1536}
-                height={864}
+                width={active.width}
+                height={active.height}
                 className="max-h-[78vh] w-full object-contain"
               />
             </div>

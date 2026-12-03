@@ -88,8 +88,9 @@ test("server-renders the Voxim multi-page UE 5.8 client site", async () => {
   const routes = [
     ["/voxim", /体素为世界真值/, /\/voxim\/qinglan-dusk\.webp/],
     ["/voxim/rendering", /Nanite/, /SM_VoximMaster/],
-    ["/voxim/gameplay", /素石 · 玉衡/, /\/voxim\/spell-workshop\.webp/],
-    ["/voxim/gallery", /六组 UE 5\.8 实机画面/, /\/voxim\/seasons-foliage\.webp/],
+    ["/voxim/magic", /拟态护盾/, /\/voxim\/fireblast-hot-vs-cold\.webp/],
+    ["/voxim/gameplay", /素石 · 玉衡/, /\/voxim\/qinglan-combat-day\.webp/],
+    ["/voxim/gallery", /十组 UE 5\.8 实机画面/, /\/voxim\/magic-aspects-12\.webp/],
   ];
 
   for (const [route, patternA, patternB] of routes) {
@@ -111,8 +112,12 @@ test("server-renders the Voxim multi-page UE 5.8 client site", async () => {
   for (const asset of [
     "qinglan-dusk.webp",
     "qinglan-night.webp",
+    "qinglan-combat-day.webp",
     "ruyuan-garden.webp",
+    "fireblast-hot-vs-cold.webp",
+    "magic-aspects-12.webp",
     "spell-workshop.webp",
+    "spell-library-16.webp",
     "prefab-editor-v05.webp",
     "seasons-foliage.webp",
     "og-voxim.png",

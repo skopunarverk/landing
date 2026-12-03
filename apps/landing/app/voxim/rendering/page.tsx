@@ -5,13 +5,13 @@ import { PageContainer } from "../../components/ui/PageContainer";
 import { SectionHeading } from "../../components/ui/SectionHeading";
 import { siteConfig } from "../../lib/site";
 import { VoximFrame } from "../VoximFrame";
-import { audioAndAtmosphere, renderingPipeline } from "../voximData";
+import { audioAndAtmosphere, renderingPipeline, stateSeparationRows } from "../voximData";
 import styles from "../voxim.module.css";
 
 export const metadata: Metadata = {
   title: `渲染与 4D 视听架构｜Voxim · ${siteConfig.name}`,
   description:
-    "Voxim 的 UE 5.8 体素渲染主链路：Canonical Voxel → 不可变渲染快照 → Nanite/ISM → Lumen/VSM，以及四季林木、AnimeWater v5 与 24-bit 4D 正交音频。",
+    "Voxim 的 UE 5.8 体素渲染主链路：Canonical Voxel → 不可变渲染快照 → Nanite/ISM → Lumen/VSM，离散拓扑与连续物质状态分离、四季林木、AnimeWater v5 与 24-bit 4D 正交音频。",
 };
 
 export default function VoximRenderingPage() {
@@ -39,6 +39,27 @@ export default function VoximRenderingPage() {
             </li>
           ))}
         </ol>
+
+        <div className={`${styles.stageFrame} mt-8 overflow-x-auto`} data-v2-reveal>
+          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-white/10 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#5de0c0]">
+                <th className="px-5 py-4">维度</th>
+                <th className="px-5 py-4">典型变化</th>
+                <th className="px-5 py-4">客户端呈现策略</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.07] text-fg-muted">
+              {stateSeparationRows.map(([dim, change, strategy]) => (
+                <tr key={dim} className="hover:bg-white/[0.025]">
+                  <td className="px-5 py-4 font-semibold text-white">{dim}</td>
+                  <td className="px-5 py-4">{change}</td>
+                  <td className="px-5 py-4 text-[#f4b860]/95">{strategy}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </PageContainer>
 
       <PageContainer as="section" className="pb-24 pt-10 sm:pb-32">
@@ -104,8 +125,8 @@ export default function VoximRenderingPage() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
-          <ActionLink variant="secondary" shape="rounded" href="/voxim/gameplay" endIcon="→" iconMotion="none">
-            下一站：青岚玩法与法术工坊
+          <ActionLink variant="secondary" shape="rounded" href="/voxim/magic" endIcon="→" iconMotion="none">
+            下一站：魔法、动量与全体素 VFX
           </ActionLink>
           <ActionLink variant="quiet" shape="rounded" href="/runtime/architecture" endIcon="→" iconMotion="none">
             查看配套服务端 ex_mmo_cluster
