@@ -33,6 +33,9 @@ test("server-renders the Sköpunarverk overall homepage with all five projects",
   assert.match(html, /href="\/voxim"/);
   assert.match(html, /href="\/runtime"/);
   assert.match(html, /sk-product-nav/);
+  assert.match(html, /Voxim_0\.1\.2_x64-setup\.exe/);
+  assert.match(html, /https:\/\/account\.hemifuture\.cn\/auth/);
+  assert.match(html, /981599415/);
   assert.doesNotMatch(html, /href="\/v2"/);
   assert.match(html, /property="og:image" content="http:\/\/localhost:3000\/og-skopunarverk\.png"/i);
   assert.doesNotMatch(html, /Genesis Initiative|>GENESIS</i);
@@ -108,6 +111,9 @@ test("server-renders the Voxim multi-page UE 5.8 client site", async () => {
   const homeHtml = await (await render("/voxim")).text();
   assert.match(homeHtml, /<title>Voxim｜UE 5\.8 原生体素 MMO 客户端 · Sköpunarverk<\/title>/i);
   assert.match(homeHtml, /property="og:image" content="http:\/\/localhost:3000\/voxim\/og-voxim\.png"/i);
+  assert.match(homeHtml, /Voxim_0\.1\.2_x64-setup\.exe/);
+  assert.match(homeHtml, /cb88eaab8560128c5b5791ef0bef2067fa52ca5258291418e57ad160f810051e/);
+  assert.match(homeHtml, /981599415/);
 
   for (const asset of [
     "qinglan-dusk.webp",
@@ -200,6 +206,7 @@ test("keeps the design system, shared components, and motion contracts explicit"
 test("keeps every shared React component in its own file", async () => {
   const sharedComponents = [
     ["ActionLink", "../app/components/ui/ActionLink.tsx"],
+    ["CopyTextButton", "../app/components/ui/CopyTextButton.tsx"],
     ["Eyebrow", "../app/components/ui/Eyebrow.tsx"],
     ["MetricStrip", "../app/components/ui/MetricStrip.tsx"],
     ["PageContainer", "../app/components/ui/PageContainer.tsx"],
@@ -207,6 +214,7 @@ test("keeps every shared React component in its own file", async () => {
     ["SectionHeading", "../app/components/ui/SectionHeading.tsx"],
     ["StatusBadge", "../app/components/ui/StatusBadge.tsx"],
     ["BrandLockup", "../app/components/site/BrandLockup.tsx"],
+    ["DownloadSection", "../app/components/site/DownloadSection.tsx"],
     ["NavigationLinks", "../app/components/site/NavigationLinks.tsx"],
     ["SiteFooter", "../app/components/site/SiteFooter.tsx"],
     ["SiteHeader", "../app/components/site/SiteHeader.tsx"],

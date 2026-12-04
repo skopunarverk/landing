@@ -110,6 +110,9 @@ export default function VoximGameplayPage() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
           <div className="flex flex-wrap gap-3">
+            <ActionLink variant="primary" shape="rounded" href="/voxim#download" endIcon="↓" iconMotion="down">
+              下载青岚 Windows 启动器
+            </ActionLink>
             <ActionLink variant="secondary" shape="rounded" href="/voxim/gallery" endIcon="→" iconMotion="none">
               下一站：浏览全部 10 组实机图集
             </ActionLink>

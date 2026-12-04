@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DownloadSection } from "../components/site/DownloadSection";
 import { ActionLink } from "../components/ui/ActionLink";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { MetricStrip } from "../components/ui/MetricStrip";
@@ -56,11 +57,11 @@ export default function VoximPage() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <ActionLink variant="primary" shape="rounded" href="/voxim/magic" endIcon="→" iconMotion="none">
-              探索魔法、动量与 VFX
+            <ActionLink variant="primary" shape="rounded" href="#download" endIcon="↓" iconMotion="down">
+              下载青岚启动器
             </ActionLink>
-            <ActionLink variant="secondary" shape="rounded" href="/voxim/rendering" endIcon="→" iconMotion="none">
-              查看渲染与 4D 音频
+            <ActionLink variant="secondary" shape="rounded" href="/voxim/magic" endIcon="→" iconMotion="none">
+              探索魔法、动量与 VFX
             </ActionLink>
             <ActionLink variant="quiet" shape="rounded" href={siteConfig.links.voximRepo} target="_blank" endIcon="↗">
               GitHub 源码
@@ -167,6 +168,8 @@ export default function VoximPage() {
           </figcaption>
         </figure>
       </PageContainer>
+
+      <DownloadSection tone="voxim" />
 
       <PageContainer as="section" id="showcase" className="scroll-mt-24 pb-24 pt-10 sm:pb-32">
         <SectionHeading

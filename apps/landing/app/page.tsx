@@ -1,3 +1,4 @@
+import { DownloadSection } from "./components/site/DownloadSection";
 import { SiteFooter } from "./components/site/SiteFooter";
 import { SiteHeader } from "./components/site/SiteHeader";
 import { ActionLink } from "./components/ui/ActionLink";
@@ -90,6 +91,7 @@ const principles = [
 
 const navItems = [
   { label: "五个项目", href: "#projects" },
+  { label: "下载青岚", href: "#download" },
   { label: "协作链路", href: "#system" },
   { label: "设计原则", href: "#principles" },
 ] as const;
@@ -162,14 +164,14 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <ActionLink variant="primary" shape="rounded" href="#projects" endIcon="↓" iconMotion="down">
+              <ActionLink variant="primary" shape="rounded" href="#download" endIcon="↓" iconMotion="down">
+                下载青岚启动器
+              </ActionLink>
+              <ActionLink variant="secondary" shape="rounded" href="#projects" endIcon="↓" iconMotion="down">
                 查看五项目详情
               </ActionLink>
-              <ActionLink variant="secondary" shape="rounded" href={siteConfig.links.sekai} endIcon="→" iconMotion="none">
+              <ActionLink variant="quiet" shape="rounded" href={siteConfig.links.sekai} endIcon="→" iconMotion="none">
                 浏览 Sekai 物理气候
-              </ActionLink>
-              <ActionLink variant="quiet" shape="rounded" href={siteConfig.links.voxim} endIcon="→" iconMotion="none">
-                查看 Voxim 客户端实机
               </ActionLink>
             </div>
 
@@ -259,6 +261,8 @@ export default function Home() {
             ))}
           </div>
         </PageContainer>
+
+        <DownloadSection />
 
         <PageContainer as="section" id="system" className="scroll-mt-24 py-24 sm:py-32">
           <div className="system-panel">
