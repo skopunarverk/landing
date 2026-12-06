@@ -36,8 +36,23 @@ export function VoximFrame({ active, children }: VoximFrameProps) {
 
       <header className={styles.subHeader}>
         <PageContainer width="wide" className="flex flex-wrap items-center justify-between gap-4 py-3">
-          <a href="/voxim" className="group flex items-center gap-3 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-cyan">
-            <span className={styles.jadeSeal} aria-hidden="true">VX</span>
+          <a
+            href="/voxim"
+            className={cn(
+              styles.brandLink,
+              "flex items-center gap-3 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-cyan",
+            )}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/voxim/voxim-appicon-dark.svg"
+              alt=""
+              width={36}
+              height={36}
+              decoding="async"
+              aria-hidden="true"
+              className={styles.brandMark}
+            />
             <span>
               <strong className="block text-sm font-semibold tracking-[0.06em] text-white">Voxim</strong>
               <span className="block font-mono text-[0.55rem] uppercase tracking-[0.16em] text-[#5de0c0]">

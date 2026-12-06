@@ -3,10 +3,10 @@ import { brand, productById } from "@skopunarverk/brand";
 export const launcherRelease = {
   platform: "Windows 10 / 11（64 位）",
   sizeLabel: "约 3 MB",
-  fileName: "Voxim_0.1.2_x64-setup.exe",
-  downloadUrl: "https://mmo.hemifuture.cn/qinglan/download/Voxim_0.1.2_x64-setup.exe",
+  fileName: "Voxim_0.1.3_x64-setup.exe",
+  downloadUrl: "https://mmo.hemifuture.cn/qinglan/download/Voxim_0.1.3_x64-setup.exe",
   accountPortalUrl: "https://account.hemifuture.cn/auth",
-  sha256: "cb88eaab8560128c5b5791ef0bef2067fa52ca5258291418e57ad160f810051e",
+  sha256: "6054492a8d9d6065af1e497e36edbf6eb8d45f646aa3f3e4fcc2a9475996eee8",
   inviteRequired: true,
 } as const;
 

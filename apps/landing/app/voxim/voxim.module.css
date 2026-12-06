@@ -43,19 +43,25 @@
   backdrop-filter: blur(20px);
 }
 
-.jadeSeal {
-  display: grid;
-  width: 2.15rem;
-  height: 2.15rem;
-  place-items: center;
-  border: 1px solid rgba(93, 224, 192, 0.48);
-  border-radius: 0.45rem;
-  background: linear-gradient(145deg, rgba(93, 224, 192, 0.14), rgba(244, 184, 96, 0.08), rgba(10, 18, 20, 0.96));
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--vx-jade);
-  box-shadow: 0 0 22px rgba(93, 224, 192, 0.12);
+.brandMark {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 22.5%;
+  background: #0d0f12;
+  object-fit: contain;
+  box-shadow:
+    0 0 0 1px rgba(93, 224, 192, 0.28),
+    0 0 20px rgba(93, 224, 192, 0.14);
+  transition: transform 0.25s var(--vx-ease), box-shadow 0.25s;
+}
+
+.brandLink:hover .brandMark {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(244, 184, 96, 0.52),
+    0 0 24px rgba(93, 224, 192, 0.22);
 }
 
 .jadeGradient {
@@ -187,6 +193,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .brandMark,
   .heroFrame,
   .stageImage,
   .thumbButton,
@@ -194,6 +201,7 @@
     transition: none;
   }
 
+  .brandLink:hover .brandMark,
   .heroFrame:hover,
   .stageImageWrap:hover .stageImage,
   .thumbButton:hover,
