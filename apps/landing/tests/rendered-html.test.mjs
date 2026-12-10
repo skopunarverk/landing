@@ -34,8 +34,8 @@ test("server-renders the Sköpunarverk overall homepage with all five projects",
   assert.match(html, /href="\/runtime"/);
   assert.match(html, /sk-product-nav/);
   assert.match(html, /Voxim_0\.1\.3_x64-setup\.exe/);
-  assert.match(html, /Voxim_0\.1\.4_aarch64\.dmg/);
-  assert.match(html, /183a6fad34383a48255bd4599eba4e3a52802ac18f39beca2ca978be2c79ca6f/);
+  assert.match(html, /Voxim_0\.1\.5_aarch64\.dmg/);
+  assert.match(html, /15845b34e889f61df425596189257ba5bfc016cbf483bad6f1ce1c67757c33b5/);
   assert.match(html, /https:\/\/account\.hemifuture\.cn\/auth/);
   assert.match(html, /981599415/);
   assert.doesNotMatch(html, /href="\/v2"/);
@@ -121,8 +121,8 @@ test("server-renders the Voxim multi-page UE 5.8 client site", async () => {
   assert.match(homeHtml, /property="og:image" content="http:\/\/localhost:3000\/voxim\/og-voxim\.png"/i);
   assert.match(homeHtml, /Voxim_0\.1\.3_x64-setup\.exe/);
   assert.match(homeHtml, /6054492a8d9d6065af1e497e36edbf6eb8d45f646aa3f3e4fcc2a9475996eee8/);
-  assert.match(homeHtml, /Voxim_0\.1\.4_aarch64\.dmg/);
-  assert.match(homeHtml, /183a6fad34383a48255bd4599eba4e3a52802ac18f39beca2ca978be2c79ca6f/);
+  assert.match(homeHtml, /Voxim_0\.1\.5_aarch64\.dmg/);
+  assert.match(homeHtml, /15845b34e889f61df425596189257ba5bfc016cbf483bad6f1ce1c67757c33b5/);
   assert.match(homeHtml, /public-macos/);
   assert.match(homeHtml, /981599415/);
 
